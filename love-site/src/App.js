@@ -1,26 +1,33 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
+import logo from './logo.svg';
+import placeholderImage from './images/lovers.jpg';
 
 function App() {
+  const [daysTogether, setDaysTogether] = useState(0);
+
+  useEffect(() => {
+    const startDate = new Date('2025-01-27');
+    const currentDate = new Date();
+    const timeDiff = currentDate.getTime() - startDate.getTime();
+    const days = Math.floor(timeDiff / (1000 * 3600 * 24));
+    setDaysTogether(days);
+  }, []);
+
   return (
     <div className="App">
       <header>
-        <h1>我们的纪念网站 💑</h1>
+        <h1>凯凯和念念的网站 💑</h1>
       </header>
       <section>
-        <h2>情侣照片</h2>
-        <img src="https://your-server-ip/images/photo1.jpg" alt="我们在海边" />
+  {/* <h2>情侣照片</h2> */}
+  <img src={placeholderImage} alt="" className="couple-photo" />
       </section>
       <section>
-        <h2>纪念日</h2>
-        <ul>
-          <li>第一次见面：2023年5月20日</li>
-          <li>第一次旅行：2023年8月12日</li>
-        </ul>
-      </section>
-      <section>
-        <h2>旅游笔记</h2>
-        <p>我们在云南的旅程充满了阳光和笑声……</p>
+        <h2>在一起的时间</h2>
+        <p>凯凯 ❤️ 念念</p>
+        <p>在一起的日期：2025年1月27日</p>
+        <p>已经在一起：{daysTogether}天</p>
       </section>
     </div>
   );
