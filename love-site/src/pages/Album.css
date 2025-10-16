@@ -1,0 +1,6 @@
+.album { padding: 16px; }
+.uploader { margin-bottom: 12px; }
+.uploader .error { color: #d33; margin-left: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.item { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; }
+.item img { width: 100%; height: 140px; object-fit: cover; display: block; }
