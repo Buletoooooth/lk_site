@@ -11,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/photos")
+@CrossOrigin(originPatterns = "*")
 public class PhotoController {
     private static final Logger log = LoggerFactory.getLogger(PhotoController.class);
     private final PhotoService service;
@@ -20,10 +21,11 @@ public class PhotoController {
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public Photo upload(@RequestPart("file") MultipartFile file) throws IOException {
-        log.info("Incoming upload: name='{}', contentType='{}', size={}",
-                file.getOriginalFilename(), file.getContentType(), file.getSize());
-        Photo saved = service.store(file);
+    public Photo upload(@RequestPart("file") MultipartFile file,
+                        @RequestParam(value = "album_id", required = false) Long albumId) throws IOException {
+        log.info("Incoming upload: name='{}', contentType='{}', size={}, albumId={}",
+                file.getOriginalFilename(), file.getContentType(), file.getSize(), albumId);
+        Photo saved = service.store(file, albumId);
         log.info("Saved photo id={}, url={}, storedFilename={}", saved.getId(), saved.getUrl(), saved.getFilename());
         return saved;
     }

@@ -19,9 +19,52 @@ export async function fetchPhotos() {
   }
 }
 
-export async function uploadPhoto(file) {
+export async function fetchAlbums() {
+  try {
+    const res = await fetch(`${BASE_URL}/api/albums`);
+    if (!res.ok) {
+      throw new Error(`GET /api/albums failed: ${res.status}`);
+    }
+    return res.json();
+  } catch (e) {
+    throw new Error(`Network error calling ${BASE_URL}/api/albums: ${e.message}`);
+  }
+}
+
+export async function createAlbum(data) {
+  try {
+    const res = await fetch(`${BASE_URL}/api/albums`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) {
+      throw new Error(`POST /api/albums failed: ${res.status}`);
+    }
+    return res.json();
+  } catch (e) {
+    throw new Error(`Network error calling ${BASE_URL}/api/albums: ${e.message}`);
+  }
+}
+
+export async function fetchAlbumPhotos(albumId) {
+  try {
+    const res = await fetch(`${BASE_URL}/api/albums/${albumId}/photos`);
+    if (!res.ok) {
+      throw new Error(`GET /api/albums/${albumId}/photos failed: ${res.status}`);
+    }
+    return res.json();
+  } catch (e) {
+    throw new Error(`Network error calling ${BASE_URL}/api/albums/${albumId}/photos: ${e.message}`);
+  }
+}
+
+export async function uploadPhoto(file, albumId) {
   const form = new FormData();
   form.append('file', file);
+  if (albumId) {
+    form.append('album_id', albumId);
+  }
   try {
     const res = await fetch(`${BASE_URL}/api/photos`, {
       method: 'POST',

@@ -3,7 +3,8 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import './App.css';
 import logo from './logo.svg';
 import placeholderImage from './images/lovers.jpg';
-import Album from './pages/Album';
+import AlbumList from './pages/AlbumList';
+import AlbumDetail from './pages/AlbumDetail';
 
 function App() {
   const [daysTogether, setDaysTogether] = useState(0);
@@ -23,14 +24,12 @@ function App() {
           <h1>凯凯和念念的网站 💑</h1>
           <nav style={{ marginTop: 8 }}>
             <Link to="/" style={{ marginRight: 12 }}>首页</Link>
-            <Link to="/album">相册</Link>
           </nav>
         </header>
         <Routes>
           <Route path="/" element={(
             <>
               <section>
-                {/* <h2>情侣照片</h2> */}
                 <img src={placeholderImage} alt="" className="couple-photo" />
               </section>
               <section>
@@ -39,9 +38,10 @@ function App() {
                 <p>在一起的日期：2025年1月27日</p>
                 <p>已经在一起：{daysTogether}天</p>
               </section>
+              <AlbumList />
             </>
           )} />
-          <Route path="/album" element={<Album />} />
+          <Route path="/album/:id" element={<AlbumDetail />} />
         </Routes>
       </div>
     </BrowserRouter>

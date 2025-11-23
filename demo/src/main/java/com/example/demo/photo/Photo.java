@@ -1,5 +1,7 @@
 package com.example.demo.photo;
 
+import com.example.demo.album.Album;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -8,6 +10,11 @@ public class Photo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "album_id")
+    @JsonIgnoreProperties({"photos", "hibernateLazyInitializer", "handler"}) // 防止无限递归和序列化代理异常
+    private Album album;
 
     @Column(nullable = false)
     private String filename; // stored filename on disk
@@ -37,4 +44,7 @@ public class Photo {
     public void setUrl(String url) { this.url = url; }
     public LocalDateTime getUploadTime() { return uploadTime; }
     public void setUploadTime(LocalDateTime uploadTime) { this.uploadTime = uploadTime; }
+
+    public Album getAlbum() { return album; }
+    public void setAlbum(Album album) { this.album = album; }
 }

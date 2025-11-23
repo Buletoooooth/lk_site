@@ -1,5 +1,7 @@
 package com.example.demo.photo;
 
+import com.example.demo.album.Album;
+import com.example.demo.album.AlbumRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,18 +18,21 @@ import java.util.UUID;
 public class PhotoService {
     private static final Logger log = LoggerFactory.getLogger(PhotoService.class);
     private final PhotoRepository repository;
+    private final AlbumRepository albumRepository;
 
     private final Path uploadDir;
 
     public PhotoService(PhotoRepository repository,
+                        AlbumRepository albumRepository,
                         @Value("${app.upload.dir:uploads}") String uploadDir) throws IOException {
         this.repository = repository;
+        this.albumRepository = albumRepository;
     this.uploadDir = Paths.get(uploadDir).toAbsolutePath().normalize();
     Files.createDirectories(this.uploadDir);
     log.info("Upload directory: {}", this.uploadDir);
     }
 
-    public Photo store(MultipartFile file) throws IOException {
+    public Photo store(MultipartFile file, Long albumId) throws IOException {
         if (file.isEmpty()) {
             throw new IOException("Empty file");
         }
@@ -44,6 +49,14 @@ public class PhotoService {
         photo.setSize(file.getSize());
         photo.setUrl("/uploads/" + newName);
         photo.setUploadTime(LocalDateTime.now());
+
+        if (albumId != null) {
+            Album album = albumRepository.findById(albumId).orElse(null);
+            if (album != null) {
+                photo.setAlbum(album);
+            }
+        }
+
         return repository.save(photo);
     }
 
